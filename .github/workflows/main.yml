@@ -1,39 +1,39 @@
-# This is a basic workflow to help you get started with Actions
-
 name: Releases
 
-env:
-  PLUGIN_NAME: logseq-plugin-code-formatter
-
-# Controls when the action will run.
 on:
   push:
-    branches:
-      - "master"
-  # Allows you to run this workflow manually from the Actions tab
+    branches: [master]
   workflow_dispatch:
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+  pnpm_config_registry: https://registry.npmjs.org/
+
 jobs:
   release:
-    # The type of runner that the job will run on
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
-
-    # Steps represent a sequence of tasks that will be executed as part of the job
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
         with:
-          node-version: "16"
-      - uses: pnpm/action-setup@v2.2.4
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
-          version: 6.0.2
-      - run: pnpm install
-      - run: pnpm build
-      - name: Install zip
-        uses: montudor/action-zip@v1
-      - name: Release
-        run: npx semantic-release
+          node-version: "^26.13.1"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: command -v zip
+      - run: pnpm peers check
+      - run: pnpm run check
+      - run: pnpm exec semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

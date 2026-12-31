@@ -1,0 +1,7 @@
+registry: https://registry.npmjs.org/
+saveExact: true
+allowBuilds:
+  esbuild: true
+  vite-plus: true
+overrides:
+  vite@*: npm:@voidzero-dev/vite-plus-core@8.4.5000

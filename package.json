@@ -3,36 +3,61 @@
   "version": "1.1.1",
   "main": "dist/index.html",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preinstall": "npx only-allow pnpm"
+    "dev": "vp dev",
+    "build": "vp build",
+    "format": "vp fmt",
+    "format:check": "vp fmt --check",
+    "lint": "vp lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vp test run",
+    "duplicates": "jscpd --config node_modules/@perfectpan/lint-config/jscpd.json src test scripts --ignore '**/node_modules/**,**/dist/**,**/coverage/**,**/*.json,**/*.md,**/*.test.*' --format 'typescript,javascript'",
+    "knip": "knip",
+    "knip:production": "knip --production",
+    "docs:check": "node scripts/check-doc-translations.mjs",
+    "check": "pnpm run format:check && pnpm run duplicates && pnpm run build && pnpm run lint && pnpm run knip && pnpm run knip:production && pnpm run typecheck && pnpm run test && pnpm run docs:check"
   },
   "license": "MIT",
   "dependencies": {
-    "@logseq/libs": "^0.0.9",
-    "prettier": "^2.7.1"
+    "@logseq/libs": "0.0.9",
+    "prettier": "2.7.1"
   },
   "devDependencies": {
-    "@semantic-release/changelog": "6.0.1",
-    "@semantic-release/exec": "6.0.3",
-    "@semantic-release/git": "10.0.1",
-    "@semantic-release/npm": "9.0.1",
-    "@types/node": "18.0.4",
-    "@types/prettier": "^2.7.1",
-    "@typescript-eslint/eslint-plugin": "5.40.1",
-    "@typescript-eslint/parser": "5.40.1",
-    "autoprefixer": "10.4.12",
-    "conventional-changelog-conventionalcommits": "5.0.0",
-    "eslint": "8.25.0",
-    "postcss": "8.4.18",
-    "semantic-release": "19.0.5",
-    "tailwindcss": "3.1.8",
-    "typescript": "4.8.4",
-    "vite": "3.1.8",
+    "@perfectpan/lint-config": "github:PerfectPan/lint-config#v0.16.0",
+    "@semantic-release/changelog": "8.0.0",
+    "@semantic-release/commit-analyzer": "14.0.0",
+    "@semantic-release/exec": "8.0.1",
+    "@semantic-release/git": "12.0.0",
+    "@semantic-release/github": "13.0.2",
+    "@semantic-release/npm": "14.0.1",
+    "@semantic-release/release-notes-generator": "15.0.1",
+    "@types/node": "24.19.5",
+    "@types/prettier": "2.7.1",
+    "conventional-changelog-conventionalcommits": "10.4.3",
+    "jscpd": "5.5.0",
+    "knip": "6.59.0",
+    "marked": "15.0.12",
+    "semantic-release": "26.0.3",
+    "typescript": "7.1.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
+    "vite-plus": "1.12.0",
     "vite-plugin-logseq": "1.1.2"
   },
   "logseq": {
     "id": "logseq-code-formatter",
     "title": "logseq-code-formatter"
+  },
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": "^26.13.1"
+  },
+  "devEngines": {
+    "runtime": [
+      {
+        "name": "node",
+        "version": "^26.13.1",
+        "onFail": "error"
+      }
+    ]
   }
 }

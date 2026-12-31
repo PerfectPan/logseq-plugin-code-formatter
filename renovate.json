@@ -1,16 +1,14 @@
 {
-  "extends": ["config:base"],
+  "extends": [
+    "github>PerfectPan/lint-config//renovate/default",
+    "github>PerfectPan/lint-config//renovate/vite-plus-manual"
+  ],
   "packageRules": [
     {
-      "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true,
-      "requiredStatusChecks": null
-    },
-    {
+      "description": "Review Logseq SDK updates against the desktop plugin runtime.",
       "matchPackageNames": ["@logseq/libs"],
       "ignoreUnstable": false,
-      "automerge": false,
-      "requiredStatusChecks": null
+      "automerge": false
     }
   ]
 }

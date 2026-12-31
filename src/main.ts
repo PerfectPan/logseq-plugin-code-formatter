@@ -1,41 +1,26 @@
 import "@logseq/libs";
-
-import prettier from 'prettier/standalone';
-
-import { logseq as PL } from "../package.json";
+import prettier from "prettier/standalone";
+import { logseq as plugin } from "../package.json";
+import { languageMap } from "./language-map";
 import { getBlockInfo } from "./utils";
-import { languageMap } from './language-map';
-
-const pluginId = PL.id;
 
 function main() {
-  console.info(`#${pluginId}: MAIN`);
-
-  logseq.Editor.registerBlockContextMenuItem('Format Code', async ({ uuid }) => {
+  console.info(`#${plugin.id}: MAIN`);
+  logseq.Editor.registerBlockContextMenuItem("Format Code", async ({ uuid }) => {
     const block = await logseq.Editor.getBlock(uuid);
-    if (!block) {
-      // TODO friendly msg
+    if (typeof block?.content !== "string") {
       return;
     }
-    const { isCodeBlock, meta } = getBlockInfo(block.content);
-
-    if (!isCodeBlock) {
+    const info = getBlockInfo(block.content);
+    if (!info.isCodeBlock || info.meta.language === "unsupported") {
       return;
     }
-
-    if (!meta) {
-      return;
-    }
-
-    const { language, code } = meta;
-    if (language === 'unsupported') {
-      return;
-    }
-    const formatCode = prettier.format(code, languageMap[language]);
-
-    // FIXME: updateBlock cannot update render UI, so use this way to force render code block
-    await logseq.Editor.updateBlock(uuid, `\u200B\`\`\`${language}\n${formatCode}\n\`\`\``);
-    await logseq.Editor.updateBlock(uuid, `\`\`\`${language}\n${formatCode}\n\`\`\``);
+    const { language, code } = info.meta;
+    const formatted = prettier.format(code, languageMap[language]);
+    const fenced = `\`\`\`${language}\n${formatted}\n\`\`\``;
+    // Why: CodeMirror redraws the block when the temporary prefix breaks the opening fence.
+    await logseq.Editor.updateBlock(uuid, `\u200B${fenced}`);
+    await logseq.Editor.updateBlock(uuid, fenced);
   });
 }
 

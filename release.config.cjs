@@ -20,7 +20,7 @@ module.exports = {
       "@semantic-release/exec",
       {
         prepareCmd:
-          "zip -9 -qq -r logseq-plugin-code-formatter-${nextRelease.version}.zip dist README.md assets LICENSE package.json"
+          "zip -9 -qq -r logseq-plugin-code-formatter-${nextRelease.version}.zip dist icon.svg README.md LICENSE package.json"
       }
     ],
     [

@@ -4,7 +4,7 @@
   "main": "dist/index.html",
   "scripts": {
     "dev": "vp dev",
-    "build": "vp build",
+    "build": "vp build && node scripts/optimize-wasm.mjs",
     "format": "vp fmt",
     "format:check": "vp fmt --check",
     "lint": "vp lint",
@@ -18,8 +18,17 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@logseq/libs": "0.0.9",
-    "prettier": "2.7.1"
+    "@logseq/libs": "0.0.17",
+    "@wasm-fmt/gofmt": "0.8.0",
+    "@wasm-fmt/markdown": "0.2.0",
+    "@wasm-fmt/ruff_fmt": "0.17.7",
+    "@wasm-fmt/shfmt": "0.3.0",
+    "@wasm-fmt/sql_fmt": "0.3.0",
+    "@wasm-fmt/taplo_fmt": "0.3.0",
+    "@wasm-fmt/web_fmt": "0.2.10",
+    "@wasm-fmt/yamlfmt": "0.3.0",
+    "prettier": "2.7.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@perfectpan/lint-config": "github:PerfectPan/lint-config#v0.16.0",
@@ -44,7 +53,9 @@
   },
   "logseq": {
     "id": "logseq-code-formatter",
-    "title": "logseq-code-formatter"
+    "title": "Code Formatter",
+    "icon": "./icon.svg",
+    "supportsDB": true
   },
   "type": "module",
   "packageManager": "pnpm@12.21.0",

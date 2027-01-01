@@ -179,11 +179,38 @@ importers:
   .:
     dependencies:
       '@logseq/libs':
-        specifier: 0.0.9
-        version: 0.0.9(supports-color@7.2.0)
+        specifier: 0.0.17
+        version: 0.0.17(supports-color@7.2.0)
+      '@wasm-fmt/gofmt':
+        specifier: 0.8.0
+        version: 0.8.0
+      '@wasm-fmt/markdown':
+        specifier: 0.2.0
+        version: 0.2.0
+      '@wasm-fmt/ruff_fmt':
+        specifier: 0.17.7
+        version: 0.17.7
+      '@wasm-fmt/shfmt':
+        specifier: 0.3.0
+        version: 0.3.0
+      '@wasm-fmt/sql_fmt':
+        specifier: 0.3.0
+        version: 0.3.0
+      '@wasm-fmt/taplo_fmt':
+        specifier: 0.3.0
+        version: 0.3.0
+      '@wasm-fmt/web_fmt':
+        specifier: 0.2.10
+        version: 0.2.10
+      '@wasm-fmt/yamlfmt':
+        specifier: 0.3.0
+        version: 0.3.0
       prettier:
         specifier: 2.7.1
         version: 2.7.1
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
     devDependencies:
       '@perfectpan/lint-config':
         specifier: github:PerfectPan/lint-config#v0.16.0
@@ -299,8 +326,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@logseq/libs@0.0.9':
-    resolution: {integrity: sha512-cNqjZxJ2+JB/C+BjtQhUMQV2/223cqpx3+WnFS9RFDUUAhNq0jvT8pukqeYyDaPu7vV1lJRWtn76/8f/ThYuYg==}
+  '@logseq/libs@0.0.17':
+    resolution: {integrity: sha512-SkzzAaocmrgeHYrCOaRyEqzPOxw3d0qVEZSrt9qVvXE4tuEgbvEHR8tzI1N5RjgAv+PDWuGPiP7/mhcXHpINEw==}
 
   '@napi-rs/wasm-runtime@1.2.7':
     resolution: {integrity: sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ==}
@@ -1339,6 +1366,33 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@wasm-fmt/gofmt@0.8.0':
+    resolution: {integrity: sha512-QJzbRk5W6vK7DNpK4KK3RGeL7wWYKbcW6JxjH+4FD+zZY6L+9YnB443Jjs4eFd7HWn8e8IpZN14amAjPIrtwYA==}
+
+  '@wasm-fmt/markdown@0.2.0':
+    resolution: {integrity: sha512-svNFydZJRT0GU1PUwD1d23U45z2NmG8W6L4ZM2+ydKpptbxh4zI46HUxFLhHK9c04DrA3DJ4L34h8FiB2Z7/pQ==}
+
+  '@wasm-fmt/ruff_fmt@0.17.7':
+    resolution: {integrity: sha512-GXrDQtQ0Q5rwm3Zfh1QlL2glAXUUV5vKZ5hNRWwQw/XVX3zn7/jrM37fKin1WUO8AWtdx9yLCB9IkXh+KUUEIQ==}
+
+  '@wasm-fmt/runtime@0.2.1':
+    resolution: {integrity: sha512-MMEcnEKGtUmxga18vgGVUXFl4zBeDV8OC5b7us0lOZOF1N7Rfk/u8Y3MgOVzj3f7J7+nbFIt6OPBX9nFsfJ+4g==}
+
+  '@wasm-fmt/shfmt@0.3.0':
+    resolution: {integrity: sha512-F02/L7cymXsn+Ya5KTWh78va07vdKgMTiUbwzsu/iFIBJJ5OBCPp7TrZVhvM3+U/aA3docH4ynjPjeT//nOynw==}
+
+  '@wasm-fmt/sql_fmt@0.3.0':
+    resolution: {integrity: sha512-cMXhbcXw2R2aufQMzL0M5+T035jVYs247frC21FCyDEw02+p7j81pt+yZL6XTN7mp06mGJ6SI8mkUxkMRR0KfQ==}
+
+  '@wasm-fmt/taplo_fmt@0.3.0':
+    resolution: {integrity: sha512-VqWYmLeYa+XDTwAZIngYxn2XHafpq9F2HIV91bP1L8LFp4AwQoaRU0O37opEUr1Qhw3tGqLmvg0iNqrcFBV1ew==}
+
+  '@wasm-fmt/web_fmt@0.2.10':
+    resolution: {integrity: sha512-pT0uL0nEtv8sFCDf3re6OUT5AvsokAoG5ev8unJKChd3aPWrzcl+XxZL29Z4227UGJ8cz1qoNSv1kZdulqEMTA==}
+
+  '@wasm-fmt/yamlfmt@0.3.0':
+    resolution: {integrity: sha512-Mkj9W6N9umzd2cV1GNa3i7za78Nj/GH57YMWkjPwGb8ZLfBXbxqNtVmKpHHXfC0DmzojcuDi3Bpt2Vio6l06hg==}
+
   '@yuku-toolchain/darwin-arm64@0.30.2':
     resolution: {integrity: sha512-OiAT1wBr+OE73Z4Q95CysZUwMhKPxhdJ5HpdmsUSjtbttTxgjebQb7KJFp6o4Zw0tkSDXkKLjnu8PajmG5aUdg==}
     cpu: [arm64]
@@ -1571,6 +1625,10 @@ packages:
   deep-extend@0.6.0:
     resolution: {integrity: sha512-LOHxIOaPYdHlJRtCQfDIVZtfw/ufM8+rVj649RIHzcm/vGwQRXFt6OPqIFWsm2XEMrNIEtWR64sY1LEKD2vAOA==}
     engines: {node: '>=4.0.0'}
+
+  deepmerge@4.3.1:
+    resolution: {integrity: sha512-3sUqbMEc77XqpdNO7FRyRog+eW3ph+GYCbj+rK+uYyRMuwsVy0rMiVtPn+QJlKFvWP/1PYpapqYn0Me2knFn+A==}
+    engines: {node: '>=0.10.0'}
 
   dequal@2.0.3:
     resolution: {integrity: sha512-0je+qPKHEMohvfRTCEo3CrPG6cAzAYgmzKyxRiYSSDkS6eGJdyVJm7WaYA5ECaAD9wLB2T4EEeymA5aFVcYXCA==}
@@ -2931,10 +2989,11 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@logseq/libs@0.0.9(supports-color@7.2.0)':
+  '@logseq/libs@0.0.17(supports-color@7.2.0)':
     dependencies:
       csstype: 3.1.0
       debug: 4.3.4(supports-color@7.2.0)
+      deepmerge: 4.3.1
       dompurify: 2.3.8
       eventemitter3: 4.0.7
       fast-deep-equal: 3.1.3
@@ -3666,6 +3725,38 @@ snapshots:
   '@voidzero-dev/vite-plus-win32-x64-msvc@1.12.0':
     optional: true
 
+  '@wasm-fmt/gofmt@0.8.0':
+    dependencies:
+      '@wasm-fmt/runtime': 0.2.1
+
+  '@wasm-fmt/markdown@0.2.0':
+    dependencies:
+      '@wasm-fmt/runtime': 0.2.1
+
+  '@wasm-fmt/ruff_fmt@0.17.7':
+    dependencies:
+      '@wasm-fmt/runtime': 0.2.1
+
+  '@wasm-fmt/runtime@0.2.1': {}
+
+  '@wasm-fmt/shfmt@0.3.0':
+    dependencies:
+      '@wasm-fmt/runtime': 0.2.1
+
+  '@wasm-fmt/sql_fmt@0.3.0':
+    dependencies:
+      '@wasm-fmt/runtime': 0.2.1
+
+  '@wasm-fmt/taplo_fmt@0.3.0':
+    dependencies:
+      '@wasm-fmt/runtime': 0.2.1
+
+  '@wasm-fmt/web_fmt@0.2.10': {}
+
+  '@wasm-fmt/yamlfmt@0.3.0':
+    dependencies:
+      '@wasm-fmt/runtime': 0.2.1
+
   '@yuku-toolchain/darwin-arm64@0.30.2':
     optional: true
 
@@ -3866,6 +3957,8 @@ snapshots:
       supports-color: 7.2.0
 
   deep-extend@0.6.0: {}
+
+  deepmerge@4.3.1: {}
 
   dequal@2.0.3: {}
 

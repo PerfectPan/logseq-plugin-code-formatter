@@ -1,27 +1,20 @@
 import "@logseq/libs";
-import prettier from "prettier/standalone";
-import { logseq as plugin } from "../package.json";
-import { languageMap } from "./language-map";
-import { getBlockInfo } from "./utils";
+import { logseq as pluginMeta } from "../package.json";
+import { detectHost } from "./host";
 
-function main() {
-  console.info(`#${plugin.id}: MAIN`);
-  logseq.Editor.registerBlockContextMenuItem("Format Code", async ({ uuid }) => {
-    const block = await logseq.Editor.getBlock(uuid);
-    if (typeof block?.content !== "string") {
-      return;
-    }
-    const info = getBlockInfo(block.content);
-    if (!info.isCodeBlock || info.meta.language === "unsupported") {
-      return;
-    }
-    const { language, code } = info.meta;
-    const formatted = prettier.format(code, languageMap[language]);
-    const fenced = `\`\`\`${language}\n${formatted}\n\`\`\``;
-    // Why: CodeMirror redraws the block when the temporary prefix breaks the opening fence.
-    await logseq.Editor.updateBlock(uuid, `\u200B${fenced}`);
-    await logseq.Editor.updateBlock(uuid, fenced);
-  });
+const pluginId = pluginMeta.id;
+
+async function main() {
+  const host = await detectHost(logseq.App);
+  console.info(`#${pluginId}: MAIN (${host.isV2 ? "v2" : "legacy"}, host=${host.version ?? "unknown"})`);
+
+  if (host.isV2) {
+    const { registerV2Plugin } = await import("./v2/register");
+    registerV2Plugin();
+  } else {
+    const { registerLegacyPlugin } = await import("./legacy/register");
+    registerLegacyPlugin();
+  }
 }
 
 logseq.ready(main).catch(console.error);

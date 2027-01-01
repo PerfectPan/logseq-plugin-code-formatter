@@ -12,7 +12,7 @@ export default defineConfig({
   base: "./",
   // Why: The development plugin needs a listening HTTP server. Vitest uses middleware mode.
   plugins: process.env.VITEST ? [] : [logseqDevPlugin()],
-  build: { target: "esnext" },
+  build: { target: "chrome108", assetsInlineLimit: 0 },
   fmt: { ...fmt, ignorePatterns: [...fmt.ignorePatterns, "dist/**", "coverage/**", "**/*.md", "assets/**"] },
   lint: defineLint({ ignorePatterns: ["dist/**", "coverage/**"] })
 });

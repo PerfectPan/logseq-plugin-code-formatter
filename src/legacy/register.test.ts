@@ -1,23 +1,24 @@
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vite-plus/test";
+import { registerLegacyPlugin } from "./register";
 
-vi.mock("@logseq/libs", () => ({}));
 const getBlock = vi.fn<() => Promise<{ content: string | null } | null>>();
 const updateBlock = vi.fn<(uuid: string, content: string) => Promise<void>>();
 type Action = (event: { uuid: string }) => Promise<void>;
 const menu = new Map<string, Action>();
 
-beforeAll(async () => {
+beforeAll(() => {
   vi.stubGlobal("logseq", {
-    ready: async (main: () => void) => main(),
     Editor: {
       getBlock,
       updateBlock,
       registerBlockContextMenuItem: (label: string, action: Action) => menu.set(label, action)
     }
   });
-  await import("./main");
+  registerLegacyPlugin();
 });
+
 afterAll(() => vi.unstubAllGlobals());
+
 beforeEach(() => {
   updateBlock.mockReset();
   getBlock.mockReset();

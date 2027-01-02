@@ -1,8 +1,8 @@
 {
   "extends": "@perfectpan/lint-config/tsconfig/bundler.json",
   "compilerOptions": {
-    "lib": ["ES2024", "DOM"],
-    "types": ["node"]
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": ["vite/client", "node"]
   },
   "include": ["src", "test", "vite.config.ts", "knip.ts"]
 }

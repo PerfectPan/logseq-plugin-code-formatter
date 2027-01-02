@@ -8,9 +8,7 @@ export default {
     "@semantic-release/commit-analyzer",
     "@semantic-release/github",
     "@semantic-release/npm",
-    "@semantic-release/release-notes-generator",
-    // The legacy Logseq plugin resolves its Vite types through the Vite+ core alias.
-    "vite"
+    "@semantic-release/release-notes-generator"
   ],
   entry: ["src/main.ts!", "src/**/*.test.ts", "test/**/*.test.ts"],
   project: ["src/**/*.ts!", "test/**/*.ts", "scripts/**/*.mjs"]

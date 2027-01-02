@@ -1,10 +1,20 @@
 import "@logseq/libs";
 import { logseq as pluginMeta } from "../package.json";
+import { detectHost } from "./host";
+
+const pluginId = pluginMeta.id;
 
 async function main() {
-  console.info(`#${pluginMeta.id}: MAIN (v1)`);
-  const { registerLegacyPlugin } = await import("./v1/register");
-  registerLegacyPlugin();
+  const host = await detectHost(logseq.App);
+  console.info(`#${pluginId}: MAIN (${host.isV2 ? "v2" : "legacy"}, host=${host.version ?? "unknown"})`);
+
+  if (host.isV2) {
+    const { registerV2Plugin } = await import("./register");
+    registerV2Plugin();
+  } else {
+    const { registerLegacyPlugin } = await import("./v1/register");
+    registerLegacyPlugin();
+  }
 }
 
 logseq.ready(main).catch(console.error);

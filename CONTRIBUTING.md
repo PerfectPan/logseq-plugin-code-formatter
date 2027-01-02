@@ -10,7 +10,9 @@ pnpm peers check
 pnpm run check
 ```
 
-Run `pnpm run dev` and load the repository directory as an unpacked plugin in Logseq Desktop. Keep the dev server running while testing. For a production smoke test, stop the server, run `pnpm run build`, reload the plugin in Logseq, and use **Format Code** on a fenced block. Check both its text and its rendered view.
+Run `pnpm run dev` and load the repository directory as an unpacked plugin in Logseq Desktop. Keep the dev server running while testing. For a production smoke test, stop the server, run `pnpm run build` (which runs `vp build && node scripts/optimize-wasm.mjs`), reload the plugin in Logseq, and exercise **Format Code** on both Logseq 2.0 (DB) and Logseq OG if available. Check both block text and rendered view.
+
+The `test/build-artifact.test.ts` suite builds the release ZIP (`dist`, `icon.svg`, `README.md`, `LICENSE`, `package.json`) and runs headless Chrome `iframe` isolation tests via `test/browser-harness.ts` when a local Chrome/Chromium binary is present.
 
 ## Change Design Gate
 
@@ -26,7 +28,7 @@ The Review workflow checks repository hygiene on pushes to `master` and on PRs, 
 
 ## Pull request expectations
 
-Target `master` with an English Conventional Commit title. Fill in `## Summary` and `## Validation` in the [PR template](.github/pull_request_template.md). Explain what changed and why, list the exact commands and results, and identify any skipped checks. Include `## Risks` when compatibility or release details need attention. For editor changes, distinguish handler tests from an observed result in Logseq Desktop.
+Target `master` with an English Conventional Commit title. Fill in `## Summary` and `## Validation` in the [PR template](.github/pull_request_template.md). Explain what changed and why, list the exact commands and results, and identify any skipped checks. Include `## Risks` when compatibility or release details need attention. For editor changes, distinguish handler tests and headless Chrome harness checks from an observed result in Logseq Desktop.
 
 Install the GitHub CLI extension and use it to check the repository, proposed title, and PR body. Supply the actual body file to the last command.
 
@@ -43,6 +45,6 @@ Run `./scripts/install-git-hooks.sh` to select `.githooks` for this checkout. Th
 
 ## Release notes
 
-The [release workflow](.github/workflows/main.yml) verifies `master` and runs semantic-release. Its commit analyzer uses Conventional Commits. For example, a `fix` triggers a patch, a `feat` triggers a minor, and a routine `chore(tooling)` triggers no publication. Use the squash title or merged commit messages to convey the intended impact. Semantic-release maintains `CHANGELOG.md`, prepares the package version, and attaches the plugin ZIP to a GitHub Release. The [release configuration](release.config.cjs) disables npm publication.
+The [release workflow](.github/workflows/main.yml) verifies `master` and runs semantic-release. Its commit analyzer uses Conventional Commits. For example, a `fix` triggers a patch, a `feat` triggers a minor, a `feat(v2)!:` breaking change triggers a major release (`v2.0.0` from `1.1.1`), and a routine `chore(tooling)` triggers no publication. Use the squash title or merged commit messages to convey the intended impact. Semantic-release maintains `CHANGELOG.md`, prepares the package version, and attaches the plugin ZIP to a GitHub Release. The [release configuration](release.config.cjs) disables npm publication.
 
 Report security concerns using the [security policy](SECURITY.md).
